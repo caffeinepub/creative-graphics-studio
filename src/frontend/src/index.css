@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* ── Design tokens (OKLCH raw L C H) ── */
+    --background: 0.098 0.008 240;
+    --foreground: 0.96 0.005 240;
+    --card: 0.13 0.01 240;
+    --card-foreground: 0.96 0.005 240;
+    --popover: 0.15 0.01 240;
+    --popover-foreground: 0.96 0.005 240;
+    --primary: 0.78 0.1 85;
+    --primary-foreground: 0.12 0.01 240;
+    --secondary: 0.16 0.012 240;
+    --secondary-foreground: 0.96 0.005 240;
+    --muted: 0.16 0.012 240;
+    --muted-foreground: 0.62 0.01 240;
+    --accent: 0.74 0.17 199;
+    --accent-foreground: 0.098 0.008 240;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.01 240;
+    --input: 0.18 0.012 240;
+    --ring: 0.78 0.1 85;
+
+    /* custom brand tokens */
+    --gold-from: #d6b56d;
+    --gold-to: #e3c37c;
+    --cyan-accent: #22d3ee;
+    --bg-primary: #07090c;
+    --bg-card: #11151b;
+    --text-primary: #f2f4f7;
+    --text-muted: #98a2b3;
+    --border-subtle: #232a33;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0.01 240;
+    --sidebar-foreground: 0.96 0.005 240;
+    --sidebar-primary: 0.78 0.1 85;
+    --sidebar-primary-foreground: 0.12 0.01 240;
+    --sidebar-accent: 0.16 0.012 240;
+    --sidebar-accent-foreground: 0.96 0.005 240;
+    --sidebar-border: 0.22 0.01 240;
+    --sidebar-ring: 0.78 0.1 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+/* ── Gold gradient text ── */
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-from), var(--gold-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Gold gradient button ── */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-from), var(--gold-to));
+  color: #0b0f14;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(214, 181, 109, 0.25);
+}
+.btn-gold:hover {
+  box-shadow: 0 0 32px rgba(214, 181, 109, 0.5);
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* ── Cyan outline button ── */
+.btn-cyan {
+  background: transparent;
+  color: var(--cyan-accent);
+  border: 1.5px solid var(--cyan-accent);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+}
+.btn-cyan:hover {
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ── Card hover lift + glow ── */
+.card-hover {
+  transition: all 0.35s ease;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(214, 181, 109, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 24px rgba(214, 181, 109, 0.12);
+}
+
+/* ── Cyan card hover ── */
+.card-hover-cyan:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+/* ── Scroll fade-in animation ── */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Staggered children ── */
+.stagger-children > *:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.stagger-children > *:nth-child(2) {
+  transition-delay: 0.15s;
+}
+.stagger-children > *:nth-child(3) {
+  transition-delay: 0.25s;
+}
+.stagger-children > *:nth-child(4) {
+  transition-delay: 0.35s;
+}
+.stagger-children > *:nth-child(5) {
+  transition-delay: 0.45s;
+}
+
+/* ── Gradient section divider ── */
+.section-glow-top {
+  box-shadow: inset 0 1px 0 rgba(214, 181, 109, 0.08);
+}
+
+/* ── Nav active glow ── */
+.nav-active {
+  color: var(--cyan-accent);
+  position: relative;
+}
+.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--cyan-accent);
+  box-shadow: 0 0 8px var(--cyan-accent);
+  border-radius: 999px;
+}
+
+/* ── Floating particles ── */
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.7;
+  }
+  66% {
+    transform: translateY(10px) translateX(-8px);
+    opacity: 0.3;
+  }
+}
+@keyframes float-particle-slow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-30px) translateX(15px);
+    opacity: 0.5;
+  }
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+.particle-slow {
+  animation-name: float-particle-slow;
+}
+.blob-glow {
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+/* ── Gold section heading ── */
+.section-heading {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ── Pricing highlight card ── */
+.pricing-featured {
+  border: 1.5px solid rgba(34, 211, 238, 0.5);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 90, 107, 0.4) 0%,
+    rgba(20, 26, 33, 1) 60%
+  );
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.1), 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+.pricing-featured:hover {
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.18), 0 20px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(-8px);
+}
+
+/* ── Portfolio hover overlay ── */
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 9, 12, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  backdrop-filter: blur(2px);
+}
+.portfolio-card:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+/* ── Contact form inputs ── */
+.form-input {
+  background: rgba(17, 21, 27, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+.form-input:focus {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+.form-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 181, 109, 0.4);
+}
+
+/* ── Section BG gradient blobs ── */
+.section-bg {
+  position: relative;
+  background-color: var(--bg-primary);
+}
+.section-bg::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(7, 30, 38, 0.2),
+    transparent
+  );
+  pointer-events: none;
+}
